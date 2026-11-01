@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f4ef">
+  <title>Jose — Build &amp; Ship</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #26332d;
+      --muted: #66736c;
+      --paper: #f1f4ef;
+      --line: #dce3dc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 64px 24px 32px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+    }
+
+    .page {
+      width: min(100%, 520px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 12px 0 32px;
+    }
+
+    .eyebrow {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.75rem, 16vw, 6rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    section {
+      padding: 24px 0 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .project-description {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.65;
+    }
+
+    ul {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer span:last-child {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 40px 22px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">A little about me</p>
+      <h1>Jose</h1>
+    </header>
+
+    <section aria-labelledby="project-heading">
+      <h2 id="project-heading">My project</h2>
+      <p class="project-description">I’m building an AI-powered minigame for my friend group to decide who pays.</p>
+    </section>
+
+    <section aria-labelledby="likes-heading">
+      <h2 id="likes-heading">Things I like</h2>
+      <ul>
+        <li>Video games</li>
+        <li>Fútbol</li>
+        <li>Basketball</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Made by Jose</span>
+      <span>at Build &amp; Ship</span>
+    </footer>
+  </main>
+</body>
+</html>
