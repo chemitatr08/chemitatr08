@@ -1,17 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1f4ef">
-  <title>Jose — Build &amp; Ship</title>
+  <meta name="theme-color" content="#fff7f0">
+  <meta name="description" content="Concéntrate en tus estudios, gana puntos y crea postres en tu pastelería virtual.">
+  <title>Dulce Pausa — estudia y crea</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #26332d;
-      --muted: #66736c;
-      --paper: #f3f5f0;
-      --line: #dce3dc;
+      --ink: #392a28;
+      --muted: #82716d;
+      --paper: #fff7f0;
+      --surface: #fff;
+      --line: #efdfd6;
+      --berry: #a64e5d;
+      --cocoa: #583831;
+      --berry-soft: #f9e8e8;
+      --caramel: #f3c97b;
+      --shadow: 0 16px 42px rgb(75 44 38 / 8%);
     }
 
     * {
@@ -19,132 +26,1162 @@
     }
 
     body {
+      min-width: 320px;
       min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 48px 20px;
-      background: var(--paper);
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 12% 0%, #f9e9de 0, transparent 34rem),
+        var(--paper);
       color: var(--ink);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    .page {
-      width: min(100%, 440px);
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(100%, 1020px);
       margin: 0 auto;
     }
 
-    header {
-      padding: 12px 0 32px;
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 52px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cocoa);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--berry);
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .points-balance {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 78%);
+      font-size: 0.9rem;
+      font-weight: 750;
+    }
+
+    .points-icon {
+      color: #b7781d;
+    }
+
+    .intro {
+      max-width: 670px;
+      margin-bottom: 28px;
     }
 
     .eyebrow {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      margin: 0 0 12px;
+      color: var(--berry);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
     }
 
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
     h1 {
-      margin: 0;
-      font-size: clamp(3.75rem, 16vw, 6rem);
-      line-height: 1;
-      letter-spacing: -0.06em;
+      max-width: 650px;
+      margin-bottom: 12px;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      letter-spacing: -0.065em;
+      line-height: 1.04;
     }
 
-    section {
-      padding: 24px 0 28px;
-      border-top: 1px solid var(--line);
-    }
-
-    h2 {
-      margin: 0 0 12px;
+    .intro-copy {
+      max-width: 540px;
+      margin-bottom: 0;
       color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .project-description {
-      margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       line-height: 1.65;
     }
 
-    ul {
+    .dashboard {
       display: grid;
-      gap: 10px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    li {
-      font-size: 1rem;
+    .card {
+      min-width: 0;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .focus-card {
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background:
+        radial-gradient(circle at 100% 0%, rgb(255 255 255 / 12%) 0 110px, transparent 111px),
+        linear-gradient(145deg, var(--berry), var(--cocoa));
+      color: white;
+    }
+
+    .card-label {
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .focus-card .card-label {
+      color: #f4d8d5;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+    }
+
+    .focus-card h2 {
+      font-size: 1.5rem;
+    }
+
+    .timer {
+      margin: 20px 0 15px;
+      font-size: clamp(3.8rem, 10vw, 5.2rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 750;
+      letter-spacing: -0.075em;
+      line-height: 1;
+    }
+
+    .duration-options {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .duration-button {
+      padding: 7px 12px;
+      border: 1px solid rgb(255 255 255 / 35%);
+      border-radius: 999px;
+      background: transparent;
+      color: #fae9e7;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .duration-button[aria-pressed="true"] {
+      border-color: var(--caramel);
+      background: var(--caramel);
+      color: var(--cocoa);
+    }
+
+    .duration-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .shop-button {
+      min-height: 46px;
+      border: 0;
+      border-radius: 13px;
+      font-weight: 800;
+      transition: transform 140ms ease, opacity 140ms ease, background 140ms ease;
+    }
+
+    .primary-button:hover:not(:disabled),
+    .secondary-button:hover:not(:disabled),
+    .shop-button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .primary-button:focus-visible,
+    .secondary-button:focus-visible,
+    .shop-button:focus-visible,
+    .duration-button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #efb959;
+      outline-offset: 3px;
+    }
+
+    .primary-button {
+      width: 100%;
+      padding: 12px 18px;
+      background: var(--caramel);
+      color: #382719;
+    }
+
+    .primary-button:hover:not(:disabled) {
+      background: #ffda8b;
+    }
+
+    .primary-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.58;
+    }
+
+    .secondary-button {
+      width: 100%;
+      margin-top: 9px;
+      padding: 10px 14px;
+      border: 1px solid rgb(255 255 255 / 35%);
+      background: transparent;
+      color: white;
+    }
+
+    .secondary-button[hidden],
+    .cake-form[hidden],
+    .workshop-locked[hidden] {
+      display: none;
+    }
+
+    .session-status {
+      min-height: 1.4em;
+      margin: 12px 0 0;
+      color: #f9eae7;
+      font-size: 0.85rem;
       line-height: 1.5;
     }
 
-    footer {
+    .session-status.success {
+      color: #ffe4a8;
+      font-weight: 700;
+    }
+
+    .focus-note {
+      margin: 15px 0 0;
+      color: #f0d8d5;
+      font-size: 0.77rem;
+      line-height: 1.5;
+    }
+
+    .section-heading {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
+    }
+
+    .level-badge {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--berry-soft);
+      color: var(--berry);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .subtle-copy {
+      margin-bottom: 14px;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
     }
 
-    footer span:last-child {
+    .bakery-display {
+      display: flex;
+      min-height: 132px;
+      flex-wrap: wrap;
+      align-content: center;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px;
+      border: 1px dashed #e6c9bb;
+      border-radius: 17px;
+      background:
+        radial-gradient(ellipse at 50% 120%, #f6e5d9 0 45%, transparent 46%),
+        #fffaf6;
+    }
+
+    .dessert-empty {
+      max-width: 250px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .dessert-tile {
+      display: grid;
+      justify-items: center;
+      gap: 3px;
+      max-width: 120px;
       color: var(--ink);
-      font-weight: 650;
+      font-size: 0.72rem;
+      font-weight: 750;
+      text-align: center;
     }
 
-    @media (max-width: 520px) {
+    .dessert-emoji {
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .dessert-details {
+      color: var(--muted);
+      font-size: 0.67rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0 7px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    progress {
+      display: block;
+      width: 100%;
+      height: 9px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 99px;
+      background: #f1e9e4;
+      color: var(--berry);
+    }
+
+    progress::-webkit-progress-bar {
+      border-radius: 99px;
+      background: #f1e9e4;
+    }
+
+    progress::-webkit-progress-value {
+      border-radius: 99px;
+      background: #c77980;
+    }
+
+    progress::-moz-progress-bar {
+      border-radius: 99px;
+      background: #c77980;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .challenge-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 0.75fr);
+      align-items: center;
+      gap: 24px;
+    }
+
+    .challenge-reward {
+      color: #9c691d;
+      font-size: 0.83rem;
+      font-weight: 800;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 17px;
+    }
+
+    .shop-item {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #fffcfa;
+    }
+
+    .shop-item .dessert-emoji {
+      margin-bottom: 9px;
+      font-size: 1.8rem;
+    }
+
+    .shop-item strong {
+      margin-bottom: 3px;
+      font-size: 0.9rem;
+    }
+
+    .dessert-price {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .shop-button {
+      width: 100%;
+      min-height: 38px;
+      margin-top: auto;
+      padding: 8px 10px;
+      background: var(--berry-soft);
+      color: var(--cocoa);
+      font-size: 0.8rem;
+    }
+
+    .shop-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.52;
+    }
+
+    .workshop-locked {
+      padding: 14px;
+      border-radius: 15px;
+      background: #fff8f2;
+    }
+
+    .cake-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cake-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fffaf6;
+    }
+
+    .cake-preview-emoji {
+      font-size: 2rem;
+    }
+
+    .cake-preview-label {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cake-form label {
+      display: grid;
+      gap: 6px;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 750;
+    }
+
+    .cake-form input,
+    .cake-form select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+    }
+
+    .form-hint {
+      margin: -4px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .site-footer {
+      margin: 24px 0 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
       body {
-        padding: 32px 20px 24px;
+        padding: 18px;
       }
 
-      header {
-        padding-bottom: 28px;
+      .site-header {
+        margin-bottom: 38px;
       }
 
-      section {
-        padding: 22px 0 24px;
+      .dashboard {
+        grid-template-columns: 1fr;
       }
 
-      footer {
-        flex-wrap: wrap;
+      .full-width {
+        grid-column: auto;
+      }
+
+      .challenge-card {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 15px;
+      }
+
+      .site-header {
+        margin-bottom: 32px;
+      }
+
+      .card {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .shop-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .shop-item {
+        display: grid;
+        grid-template-columns: 42px 1fr auto;
+        align-items: center;
+        column-gap: 10px;
+      }
+
+      .shop-item .dessert-emoji {
+        grid-row: span 2;
+        margin: 0;
+      }
+
+      .shop-item strong,
+      .dessert-price {
+        margin: 0;
+      }
+
+      .shop-button {
+        grid-column: 1 / -1;
+        margin-top: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <header>
-      <p class="eyebrow">A little about me</p>
-      <h1>Jose</h1>
+  <div class="app">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Dulce Pausa, inicio">
+        <span class="brand-mark" aria-hidden="true">🍰</span>
+        <span>Dulce Pausa</span>
+      </a>
+      <div class="points-balance" aria-label="Puntos disponibles">
+        <span class="points-icon" aria-hidden="true">✦</span>
+        <span id="points-balance">0</span>
+        <span>puntos</span>
+      </div>
     </header>
 
-    <section aria-labelledby="project-heading">
-      <h2 id="project-heading">My project</h2>
-      <p class="project-description">I’m building an AI-powered minigame for my friend group to decide who pays.</p>
-    </section>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Tu rincón de concentración</p>
+        <h1 id="page-title">Estudia un rato. Decora algo delicioso.</h1>
+        <p class="intro-copy">Cada sesión te acerca a una pastelería hecha a tu gusto. Concéntrate, gana puntos y crea dulces para tu vitrina.</p>
+      </section>
 
-    <section aria-labelledby="likes-heading">
-      <h2 id="likes-heading">Things I like</h2>
-      <ul>
-        <li>Video games</li>
-        <li>Fútbol</li>
-        <li>Basketball</li>
-      </ul>
-    </section>
+      <div class="dashboard">
+        <section class="card focus-card" aria-labelledby="focus-title">
+          <p class="card-label">Modo concentración</p>
+          <h2 id="focus-title">Este rato es tuyo.</h2>
+          <div class="timer" id="timer" role="timer" aria-label="25 minutos restantes">25:00</div>
+          <div class="duration-options" role="group" aria-label="Duración de la sesión">
+            <button class="duration-button" type="button" data-duration="25" aria-pressed="true">25 min</button>
+            <button class="duration-button" type="button" data-duration="50" aria-pressed="false">50 min</button>
+          </div>
+          <button class="primary-button" id="focus-toggle" type="button">Empezar modo concentración</button>
+          <button class="secondary-button" id="finish-session" type="button" hidden>Terminar y guardar progreso</button>
+          <p class="session-status" id="session-status" role="status" aria-live="polite">Completa una sesión para ganar puntos.</p>
+          <p class="focus-note">Dulce Pausa no puede bloquear otras apps. Si cambias de aplicación, la sesión se pausará.</p>
+        </section>
 
-    <footer>
-      <span>Made by Jose</span>
-      <span>at Build &amp; Ship</span>
-    </footer>
-  </main>
+        <section class="card" aria-labelledby="bakery-title">
+          <div class="section-heading">
+            <div>
+              <p class="card-label">Tu colección</p>
+              <h2 id="bakery-title">Tu pastelería</h2>
+            </div>
+            <span class="level-badge" id="workshop-badge">Taller cerrado</span>
+          </div>
+          <p class="subtle-copy" id="bakery-summary">Tus postres favoritos aparecerán aquí.</p>
+          <div class="bakery-display" id="bakery-display" aria-live="polite">
+            <p class="dessert-empty">Tu vitrina está lista. Gana puntos para llenarla de dulces.</p>
+          </div>
+          <div class="progress-meta">
+            <span>Desbloquea el taller de tartas</span>
+            <span id="workshop-progress-label">0 / 100 puntos</span>
+          </div>
+          <progress id="workshop-progress" max="100" value="0" aria-label="Progreso para desbloquear el taller de tartas"></progress>
+        </section>
+
+        <section class="card challenge-card full-width" aria-labelledby="challenge-title">
+          <div>
+            <p class="card-label">Reto de hoy</p>
+            <h2 id="challenge-title">Estudia 2 horas hoy</h2>
+            <p class="subtle-copy" id="challenge-copy">Al llegar a 120 minutos, recibirás puntos extra.</p>
+          </div>
+          <div>
+            <div class="progress-meta">
+              <span id="challenge-progress-label">0 / 120 min</span>
+              <span class="challenge-reward" id="challenge-reward">+25 puntos</span>
+            </div>
+            <progress id="challenge-progress" max="120" value="0" aria-label="Progreso del reto diario"></progress>
+          </div>
+        </section>
+
+        <section class="card full-width" aria-labelledby="shop-title">
+          <div class="section-heading">
+            <div>
+              <p class="card-label">Canjea tus puntos</p>
+              <h2 id="shop-title">El mostrador de dulces</h2>
+            </div>
+          </div>
+          <div class="shop-grid" id="shop-grid"></div>
+        </section>
+
+        <section class="card full-width" aria-labelledby="workshop-title">
+          <div class="section-heading">
+            <div>
+              <p class="card-label">Un premio especial</p>
+              <h2 id="workshop-title">Crea tu propia tarta</h2>
+            </div>
+            <span class="level-badge">100 puntos</span>
+          </div>
+          <p class="subtle-copy" id="workshop-copy">Acumula 100 puntos estudiando para abrir el taller. Después, crear cada tarta costará 30 puntos.</p>
+          <div class="workshop-locked" id="workshop-locked">
+            <p class="subtle-copy">El progreso incluye los puntos extra de los retos diarios.</p>
+          </div>
+          <form class="cake-form" id="cake-form" hidden>
+            <div class="cake-preview" aria-live="polite">
+              <span class="cake-preview-emoji" aria-hidden="true">🎂</span>
+              <span class="cake-preview-label" id="cake-preview-label">Vainilla · Fresa · Chispitas</span>
+            </div>
+            <label>
+              Nombre de tu tarta
+              <input id="cake-name" name="cake-name" type="text" maxlength="28" placeholder="Mi tarta especial" required>
+            </label>
+            <div class="form-grid">
+              <label>
+                Bizcocho
+                <select id="cake-base" name="cake-base">
+                  <option value="vanilla">Vainilla</option>
+                  <option value="chocolate">Chocolate</option>
+                  <option value="redVelvet">Red velvet</option>
+                </select>
+              </label>
+              <label>
+                Cobertura
+                <select id="cake-frosting" name="cake-frosting">
+                  <option value="strawberry">Fresa</option>
+                  <option value="chocolate">Chocolate</option>
+                  <option value="vanilla">Vainilla</option>
+                </select>
+              </label>
+              <label>
+                Decoración
+                <select id="cake-topping" name="cake-topping">
+                  <option value="sprinkles">Chispitas</option>
+                  <option value="berries">Frutos rojos</option>
+                  <option value="cookies">Galletitas</option>
+                </select>
+              </label>
+            </div>
+            <button class="primary-button" id="create-cake" type="submit">Crear tarta · 30 puntos</button>
+            <p class="form-hint">Tu creación se añadirá a la vitrina y quedará guardada en este dispositivo.</p>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">Tu progreso se guarda en este dispositivo.</footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "dulce-pausa-bakery-v1";
+    const CHALLENGE_MINUTES = 120;
+    const CHALLENGE_REWARD = 25;
+    const CAKE_UNLOCK_POINTS = 100;
+    const CUSTOM_CAKE_COST = 30;
+    const PASTRIES = [
+      { id: "cookie", name: "Cookie de chispitas", emoji: "🍪", price: 5 },
+      { id: "muffin", name: "Muffin de fresa", emoji: "🧁", price: 12 },
+      { id: "cake-slice", name: "Porción de tarta", emoji: "🍰", price: 20 }
+    ];
+    const CAKE_BASES = {
+      vanilla: "Vainilla",
+      chocolate: "Chocolate",
+      redVelvet: "Red velvet"
+    };
+    const CAKE_FROSTINGS = {
+      strawberry: "Fresa",
+      chocolate: "Chocolate",
+      vanilla: "Vainilla"
+    };
+    const CAKE_TOPPINGS = {
+      sprinkles: "Chispitas",
+      berries: "Frutos rojos",
+      cookies: "Galletitas"
+    };
+
+    const elements = {
+      pointsBalance: document.querySelector("#points-balance"),
+      timer: document.querySelector("#timer"),
+      focusToggle: document.querySelector("#focus-toggle"),
+      finishSession: document.querySelector("#finish-session"),
+      sessionStatus: document.querySelector("#session-status"),
+      durationButtons: [...document.querySelectorAll(".duration-button")],
+      bakeryDisplay: document.querySelector("#bakery-display"),
+      bakerySummary: document.querySelector("#bakery-summary"),
+      workshopBadge: document.querySelector("#workshop-badge"),
+      workshopProgress: document.querySelector("#workshop-progress"),
+      workshopProgressLabel: document.querySelector("#workshop-progress-label"),
+      workshopCopy: document.querySelector("#workshop-copy"),
+      workshopLocked: document.querySelector("#workshop-locked"),
+      cakeForm: document.querySelector("#cake-form"),
+      cakeName: document.querySelector("#cake-name"),
+      cakeBase: document.querySelector("#cake-base"),
+      cakeFrosting: document.querySelector("#cake-frosting"),
+      cakeTopping: document.querySelector("#cake-topping"),
+      cakePreviewLabel: document.querySelector("#cake-preview-label"),
+      createCake: document.querySelector("#create-cake"),
+      challengeProgress: document.querySelector("#challenge-progress"),
+      challengeProgressLabel: document.querySelector("#challenge-progress-label"),
+      challengeCopy: document.querySelector("#challenge-copy"),
+      challengeReward: document.querySelector("#challenge-reward"),
+      shopGrid: document.querySelector("#shop-grid")
+    };
+
+    function localDateKey() {
+      const date = new Date();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${date.getFullYear()}-${month}-${day}`;
+    }
+
+    function initialState() {
+      return {
+        points: 0,
+        totalPointsEarned: 0,
+        totalMinutes: 0,
+        desserts: [],
+        today: {
+          date: localDateKey(),
+          minutes: 0,
+          bonusClaimed: false
+        }
+      };
+    }
+
+    function isStoredDessert(dessert) {
+      if (!dessert || typeof dessert !== "object") return false;
+      if (dessert.type === "shop") {
+        return PASTRIES.some((pastry) => pastry.id === dessert.id);
+      }
+      return dessert.type === "custom" &&
+        typeof dessert.name === "string" &&
+        dessert.name.trim().length > 0 &&
+        dessert.name.length <= 28 &&
+        Object.hasOwn(CAKE_BASES, dessert.base) &&
+        Object.hasOwn(CAKE_FROSTINGS, dessert.frosting) &&
+        Object.hasOwn(CAKE_TOPPINGS, dessert.topping);
+    }
+
+    let persistenceWarning = "";
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return initialState();
+
+        const parsed = JSON.parse(saved);
+        if (
+          !Number.isInteger(parsed.points) ||
+          !Number.isInteger(parsed.totalPointsEarned) ||
+          !Number.isInteger(parsed.totalMinutes) ||
+          !Array.isArray(parsed.desserts) ||
+          !parsed.today ||
+          typeof parsed.today.date !== "string"
+        ) {
+          throw new Error("Los datos guardados no tienen el formato esperado.");
+        }
+
+        const today = parsed.today.date === localDateKey()
+          ? {
+              date: parsed.today.date,
+              minutes: Number.isInteger(parsed.today.minutes) ? Math.max(0, parsed.today.minutes) : 0,
+              bonusClaimed: Boolean(parsed.today.bonusClaimed)
+            }
+          : initialState().today;
+
+        return {
+          points: Math.max(0, parsed.points),
+          totalPointsEarned: Math.max(0, parsed.totalPointsEarned),
+          totalMinutes: Math.max(0, parsed.totalMinutes),
+          desserts: parsed.desserts.filter(isStoredDessert),
+          today
+        };
+      } catch (error) {
+        console.error("No se pudo cargar el progreso de Dulce Pausa.", error);
+        persistenceWarning = "No se pudo leer el progreso guardado. Esta sesión empezará de nuevo.";
+        return initialState();
+      }
+    }
+
+    const state = loadState();
+    let selectedMinutes = 25;
+    let secondsRemaining = selectedMinutes * 60;
+    let timerInterval = null;
+    let isRunning = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        console.error("No se pudo guardar el progreso de Dulce Pausa.", error);
+        persistenceWarning = "No se pudo guardar el progreso en este dispositivo.";
+        showStatus(persistenceWarning);
+      }
+    }
+
+    function showStatus(message, success = false) {
+      elements.sessionStatus.textContent = message;
+      elements.sessionStatus.classList.toggle("success", success);
+    }
+
+    function formatTime(totalSeconds) {
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    function renderTimer() {
+      const time = formatTime(secondsRemaining);
+      elements.timer.textContent = time;
+      elements.timer.setAttribute("aria-label", `${time} restantes`);
+    }
+
+    function renderBakery() {
+      const earned = Math.min(state.totalPointsEarned, CAKE_UNLOCK_POINTS);
+      const unlocked = state.totalPointsEarned >= CAKE_UNLOCK_POINTS;
+      elements.workshopBadge.textContent = unlocked ? "Taller abierto" : "Taller cerrado";
+      elements.workshopProgress.value = earned;
+      elements.workshopProgressLabel.textContent = `${earned} / ${CAKE_UNLOCK_POINTS} puntos`;
+      elements.workshopLocked.hidden = unlocked;
+      elements.cakeForm.hidden = !unlocked;
+      elements.createCake.disabled = state.points < CUSTOM_CAKE_COST;
+      elements.workshopCopy.textContent = unlocked
+        ? `Taller desbloqueado. Cada tarta personalizada cuesta ${CUSTOM_CAKE_COST} puntos.`
+        : `Acumula ${CAKE_UNLOCK_POINTS} puntos estudiando para abrir el taller. Después, crear cada tarta costará ${CUSTOM_CAKE_COST} puntos.`;
+
+      const customCount = state.desserts.filter((dessert) => dessert.type === "custom").length;
+      elements.bakerySummary.textContent = `${state.desserts.length} ${state.desserts.length === 1 ? "dulce en tu vitrina" : "dulces en tu vitrina"}${customCount ? ` · ${customCount} ${customCount === 1 ? "creación propia" : "creaciones propias"}` : ""}.`;
+      elements.bakeryDisplay.replaceChildren();
+
+      if (state.desserts.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "dessert-empty";
+        empty.textContent = "Tu vitrina está lista. Gana puntos para llenarla de dulces.";
+        elements.bakeryDisplay.append(empty);
+        return;
+      }
+
+      for (const dessert of state.desserts) {
+        const tile = document.createElement("article");
+        tile.className = "dessert-tile";
+        const emoji = document.createElement("span");
+        emoji.className = "dessert-emoji";
+        emoji.setAttribute("aria-hidden", "true");
+        const name = document.createElement("span");
+        const details = document.createElement("span");
+        details.className = "dessert-details";
+
+        if (dessert.type === "custom") {
+          emoji.textContent = "🎂";
+          name.textContent = dessert.name;
+          details.textContent = `${CAKE_BASES[dessert.base]} · ${CAKE_FROSTINGS[dessert.frosting]} · ${CAKE_TOPPINGS[dessert.topping]}`;
+        } else {
+          const pastry = PASTRIES.find((item) => item.id === dessert.id);
+          if (!pastry) continue;
+          emoji.textContent = pastry.emoji;
+          name.textContent = pastry.name;
+          details.textContent = "Postre especial";
+        }
+
+        tile.append(emoji, name, details);
+        elements.bakeryDisplay.append(tile);
+      }
+    }
+
+    function renderChallenge() {
+      const minutes = Math.min(state.today.minutes, CHALLENGE_MINUTES);
+      elements.challengeProgress.value = minutes;
+      elements.challengeProgressLabel.textContent = `${minutes} / ${CHALLENGE_MINUTES} min`;
+
+      if (state.today.bonusClaimed) {
+        elements.challengeCopy.textContent = "¡Reto completado! Has ganado tus puntos extra.";
+        elements.challengeReward.textContent = "Completado";
+      } else {
+        elements.challengeCopy.textContent = "Al llegar a 120 minutos, recibirás puntos extra.";
+        elements.challengeReward.textContent = `+${CHALLENGE_REWARD} puntos`;
+      }
+    }
+
+    function renderShop() {
+      elements.shopGrid.replaceChildren();
+      for (const pastry of PASTRIES) {
+        const item = document.createElement("article");
+        item.className = "shop-item";
+
+        const emoji = document.createElement("span");
+        emoji.className = "dessert-emoji";
+        emoji.setAttribute("aria-hidden", "true");
+        emoji.textContent = pastry.emoji;
+
+        const name = document.createElement("strong");
+        name.textContent = pastry.name;
+
+        const price = document.createElement("span");
+        price.className = "dessert-price";
+        price.textContent = `${pastry.price} puntos`;
+
+        const button = document.createElement("button");
+        button.className = "shop-button";
+        button.type = "button";
+        button.textContent = "Añadir a la vitrina";
+        button.disabled = state.points < pastry.price;
+        button.setAttribute("aria-label", `Canjear ${pastry.name} por ${pastry.price} puntos`);
+        button.addEventListener("click", () => purchasePastry(pastry));
+
+        item.append(emoji, name, price, button);
+        elements.shopGrid.append(item);
+      }
+    }
+
+    function render() {
+      elements.pointsBalance.textContent = String(state.points);
+      renderTimer();
+      renderBakery();
+      renderChallenge();
+      renderShop();
+    }
+
+    function purchasePastry(pastry) {
+      if (state.points < pastry.price) return;
+      state.points -= pastry.price;
+      state.desserts.push({ type: "shop", id: pastry.id });
+      saveState();
+      render();
+      showStatus(`${pastry.name} añadido a tu vitrina. ¡Buen trabajo!`, true);
+    }
+
+    function creditFocus(minutes) {
+      if (minutes < 1) {
+        showStatus("Necesitas estudiar al menos un minuto para guardar progreso.");
+        return;
+      }
+
+      const earned = Math.floor(minutes / 5);
+      state.today.minutes += minutes;
+      state.totalMinutes += minutes;
+      state.points += earned;
+      state.totalPointsEarned += earned;
+
+      let message = earned > 0
+        ? `¡Bien hecho! +${earned} ${earned === 1 ? "punto" : "puntos"} por ${minutes} ${minutes === 1 ? "minuto" : "minutos"} de estudio.`
+        : `Progreso guardado: ${minutes} ${minutes === 1 ? "minuto" : "minutos"} de estudio. Cada 5 minutos ganas un punto.`;
+      if (!state.today.bonusClaimed && state.today.minutes >= CHALLENGE_MINUTES) {
+        state.today.bonusClaimed = true;
+        state.points += CHALLENGE_REWARD;
+        state.totalPointsEarned += CHALLENGE_REWARD;
+        message += ` Reto diario completado: +${CHALLENGE_REWARD} puntos extra.`;
+      }
+
+      saveState();
+      render();
+      showStatus(message, true);
+    }
+
+    function updateCakePreview() {
+      elements.cakePreviewLabel.textContent =
+        `${CAKE_BASES[elements.cakeBase.value]} · ${CAKE_FROSTINGS[elements.cakeFrosting.value]} · ${CAKE_TOPPINGS[elements.cakeTopping.value]}`;
+    }
+
+    function createCustomCake(event) {
+      event.preventDefault();
+      if (state.totalPointsEarned < CAKE_UNLOCK_POINTS) {
+        showStatus(`Necesitas acumular ${CAKE_UNLOCK_POINTS} puntos para desbloquear el taller.`);
+        return;
+      }
+      if (state.points < CUSTOM_CAKE_COST) {
+        showStatus(`Te faltan puntos. Crear una tarta cuesta ${CUSTOM_CAKE_COST}.`);
+        return;
+      }
+
+      const name = elements.cakeName.value.trim();
+      if (!name) {
+        elements.cakeName.focus();
+        return;
+      }
+
+      state.points -= CUSTOM_CAKE_COST;
+      state.desserts.push({
+        type: "custom",
+        name,
+        base: elements.cakeBase.value,
+        frosting: elements.cakeFrosting.value,
+        topping: elements.cakeTopping.value
+      });
+      saveState();
+      render();
+      elements.cakeForm.reset();
+      updateCakePreview();
+      showStatus(`¡${name} ya está en tu vitrina!`, true);
+    }
+
+    function setSessionControls() {
+      elements.finishSession.hidden = false;
+      elements.durationButtons.forEach((button) => {
+        button.disabled = true;
+      });
+    }
+
+    function clearTimer() {
+      window.clearInterval(timerInterval);
+      timerInterval = null;
+      isRunning = false;
+    }
+
+    function completeSession() {
+      clearTimer();
+      secondsRemaining = 0;
+      renderTimer();
+      elements.focusToggle.textContent = "Empezar otra sesión";
+      elements.finishSession.hidden = true;
+      elements.durationButtons.forEach((button) => {
+        button.disabled = false;
+      });
+      creditFocus(selectedMinutes);
+    }
+
+    function startTimer() {
+      if (secondsRemaining <= 0) secondsRemaining = selectedMinutes * 60;
+      isRunning = true;
+      setSessionControls();
+      elements.focusToggle.textContent = "Pausar sesión";
+      showStatus("Sesión en marcha. Una cosa a la vez.");
+      renderTimer();
+      timerInterval = window.setInterval(() => {
+        secondsRemaining -= 1;
+        renderTimer();
+        if (secondsRemaining <= 0) completeSession();
+      }, 1000);
+    }
+
+    function pauseTimer(message = "Sesión pausada. Cuando quieras, continúa.") {
+      clearTimer();
+      elements.focusToggle.textContent = "Continuar sesión";
+      showStatus(message);
+    }
+
+    function toggleTimer() {
+      if (isRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function finishSessionEarly() {
+      const minutesStudied = Math.floor((selectedMinutes * 60 - secondsRemaining) / 60);
+      clearTimer();
+      secondsRemaining = selectedMinutes * 60;
+      elements.focusToggle.textContent = "Empezar modo concentración";
+      elements.finishSession.hidden = true;
+      elements.durationButtons.forEach((button) => {
+        button.disabled = false;
+      });
+      renderTimer();
+      creditFocus(minutesStudied);
+    }
+
+    elements.focusToggle.addEventListener("click", toggleTimer);
+    elements.finishSession.addEventListener("click", finishSessionEarly);
+    elements.durationButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedMinutes = Number(button.dataset.duration);
+        secondsRemaining = selectedMinutes * 60;
+        elements.durationButtons.forEach((option) => {
+          option.setAttribute("aria-pressed", String(option === button));
+        });
+        renderTimer();
+      });
+    });
+    [elements.cakeBase, elements.cakeFrosting, elements.cakeTopping].forEach((select) => {
+      select.addEventListener("change", updateCakePreview);
+    });
+    elements.cakeForm.addEventListener("submit", createCustomCake);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && isRunning) {
+        pauseTimer("Sesión pausada al salir de Dulce Pausa. Vuelve cuando estés listo.");
+      }
+    });
+
+    render();
+    if (persistenceWarning) showStatus(persistenceWarning);
+  </script>
 </body>
 </html>
